@@ -1,0 +1,76 @@
+{
+    "timestamp": "2026-12-30T20:47:33.713+0000",
+    "rule": {
+        "level": 10,
+        "description": "sshd: brute force trying to get access to the system. Non existent user.",
+        "id": "5712",
+        "mitre": {
+            "id": [
+                "T1110"
+            ],
+            "tactic": [
+                "Credential Access"
+            ],
+            "technique": [
+                "Brute Force"
+            ]
+        },
+        "frequency": 8,
+        "firedtimes": 1,
+        "mail": false,
+        "groups": [
+            "syslog",
+            "sshd",
+            "authentication_failures"
+        ],
+        "gdpr": [
+            "IV_35.7.d",
+            "IV_32.2"
+        ],
+        "hipaa": [
+            "164.312.b"
+        ],
+        "nist_800_53": [
+            "SI.4",
+            "AU.14",
+            "AC.7"
+        ],
+        "pci_dss": [
+            "11.4",
+            "10.2.4",
+            "10.2.5"
+        ],
+        "tsc": [
+            "CC6.1",
+            "CC6.8",
+            "CC7.2",
+            "CC7.3"
+        ]
+    },
+    "agent": {
+        "id": "001",
+        "name": "ip-172-31-17-23",
+        "ip": "172.31.17.23"
+    },
+    "manager": {
+        "name": "wazuh.manager"
+    },
+    "id": "1798663653.724931",
+    "previous_output": "Dec 30 20:47:32 ip-172-31-17-23 sshd-session[3792]: Invalid user fauxuser from 172.31.22.61 port 55050\nDec 30 20:47:32 ip-172-31-17-23 sshd-session[3790]: Invalid user fauxuser from 172.31.22.61 port 55040\nDec 30 20:47:32 ip-172-31-17-23 sshd-session[3788]: Invalid user fauxuser from 172.31.22.61 port 55036\nDec 30 20:47:31 ip-172-31-17-23 sshd-session[3782]: Invalid user fauxuser from 172.31.22.61 port 55026\nDec 30 20:47:31 ip-172-31-17-23 sshd-session[3784]: Invalid user fauxuser from 172.31.22.61 port 55032\nDec 30 20:47:32 ip-172-31-17-23 sshd-session[3786]: Invalid user fauxuser from 172.31.22.61 port 55034\nDec 30 20:47:31 ip-172-31-17-23 sshd-session[3780]: Invalid user fauxuser from 172.31.22.61 port 55024",
+    "full_log": "Dec 30 20:47:32 ip-172-31-17-23 sshd-session[3794]: Invalid user fauxuser from 172.31.22.61 port 55066",
+    "predecoder": {
+        "program_name": "sshd-session",
+        "timestamp": "Dec 30 20:47:32",
+        "hostname": "ip-172-31-17-23"
+    },
+    "decoder": {
+        "parent": "sshd",
+        "name": "sshd"
+    },
+    "data": {
+        "srcip": "172.31.22.61",
+        "srcport": "55066",
+        "srcuser": "fauxuser"
+    },
+    "location": "journald"
+}
